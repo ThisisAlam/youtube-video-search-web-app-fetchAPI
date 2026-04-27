@@ -1,0 +1,11 @@
+*, *::after, *::before{
+    box-sizing: border-box;
+}
+body{
+    margin: 1rem auto;
+    padding: 0.5rem;
+    border: 2px dashed grey;
+    border-radius: 0.5rem;
+    height: 600px;
+    width: 400px;
+}
