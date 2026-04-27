@@ -36,7 +36,7 @@ function renderVideos(videoArray){
             </div>
         </div>`
     }).join('')
-    container.innerHTML = html
+    container.innerHTML = html 
     
 
     // PLAY VIDEO ON CLICK

@@ -22,8 +22,7 @@
         </section>
         
         <form class="search-form">
-                <div class="search-row">
-                    <input
+                <input
                     id="search-input"
                     name="search"
                     type="search"
@@ -31,13 +30,14 @@
                     autocomplete="off"
                     required
                     />
-                    <button type="submit">Search</button>
-                </div>
+                <button type="submit">Search</button>
         </form>
     </header>
     
     <main class="app">
-        <h2>Search Results</h2>
+        <div>
+            <h2>Search Results</h2>
+        </div>
         <section class="results-panel" aria-labelledby="results-title">
             <div class="video-grid" id="video-results">
                 <p class="empty-state">Your video results will appear here.</p>
