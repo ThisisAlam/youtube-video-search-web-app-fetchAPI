@@ -8,7 +8,8 @@
         content="Search for YouTube videos using a responsive web app."
         />
         <title>YouTube Video Search</title>
-        <link rel="stylesheet" href="index.css" />
+        <!-- <link rel="stylesheet" href="index.css" /> -->
+        <link rel="stylesheet" href="indexAi.css" />
         <script src="index.js" type="module" defer></script>
     
 </head>
@@ -17,7 +18,15 @@
     
     <header class="site-header">
         <section class="header-title">
-            <h1>🎬 YouTube Video Search</h1>
+            <h1><span style="
+                display:inline-block;
+                background:#ff0000;
+                color:white;
+                border-radius:0.25em;
+                padding:0.20em 1em;
+                font-size:22px;
+                text-align: center;
+              ">▶</span> YouTube Video Search</h1>
             <!-- <p>Find videos by keyword and browse results in one simple page.</p> -->
         </section>
         
@@ -35,7 +44,7 @@
     </header>
     
     <main class="app">
-        <div>
+        <div class="search-bar-title">
             <h2>Search Results</h2>
         </div>
         <section class="results-panel" aria-labelledby="results-title">

@@ -1,0 +1,352 @@
+/* =========================
+   RESET & VARIABLES
+========================= */
+*, *::after, *::before {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #ccc;
+    --bg2: #f7f8fa;
+    --bg3: #e7e7e7;
+    --card: #ffffff;
+    --border: #e2e5ea;
+    --text: #1f2933;
+    --subtext: #4b5563;
+    --accent: #ff3b3b;
+    --accent-hover: #e22f2f;
+}
+
+/* =========================
+   BODY LAYOUT
+========================= */
+body {
+    margin: 1rem auto;
+    padding: 0.5rem;
+    height: 95vh;
+
+    background: var(--bg);
+    color: var(--text);
+
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 5fr 0.5fr;
+    gap: 0.5rem;
+}
+
+/* =========================
+   GLOBAL GRID ELEMENTS
+========================= */
+header,
+main,
+.results-panel,
+.video-grid,
+.video-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+
+/* =========================
+   BORDERS (CLEANED)
+========================= */
+.video-info,
+.thumbnail-container,
+.video-card,
+header,
+main,
+footer {
+    border: 1px solid var(--border);
+}
+
+.video-info,
+.thumbnail-container,
+.video-card,
+.search-bar-title,
+header,
+.header-title,
+main,
+form,
+.results-panel,
+footer {
+    border-radius: 0.5rem;
+}
+/* =========================
+   HEADER
+========================= */
+header {
+    grid-template-rows: 80px 50px;
+    background-color: var(--bg2);
+}
+
+.header-title,
+.search-bar-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg2);
+}
+.search-bar-title{
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+footer{
+    
+    background-color: var(--bg2);
+}
+h1 {
+    margin: 0;
+    font-size: 25px;
+    letter-spacing: 0.5px;
+}
+
+h2 {
+    margin: 0;
+    color: var(--subtext);
+}
+
+footer p {
+    font-weight: bold;
+}
+
+h1, h2, footer p, .video-grid > p {
+    text-align: center;
+}
+
+/* =========================
+   FORM
+========================= */
+form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+form input {
+    width: 73%;
+    height: 37px;
+    font-size: 20px;
+    border-radius: 0.5rem 0 0 0.5rem;
+    border: 1px solid var(--border);
+    padding: 0 10px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+form input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(255, 59, 59, 0.15);
+}
+
+form button {
+    width: 20%;
+    height: 38px;
+    border-radius: 0 0.5rem 0.5rem 0;
+    border: none;
+    background: var(--accent);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+form button:hover {
+    background: var(--accent-hover);
+}
+
+form button:active {
+    transform: scale(0.97);
+}
+
+/* =========================
+   MAIN + RESULTS
+========================= */
+main {
+    grid-template-rows: 40px 5fr;
+    grid-gap: 0;
+}
+
+.results-panel {
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    grid-template-rows: 100px;
+    background-color: var(--bg3);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+/* =========================
+   VIDEO GRID
+========================= */
+.video-grid {
+    grid-auto-rows: auto;
+    padding: 0.75rem;
+    gap: 0.75rem;
+}
+
+/* =========================
+   VIDEO CARD
+========================= */
+.video-card {
+    grid-template-rows: 2fr 0.5fr;
+    cursor: pointer;
+    background: var(--card);
+    border-radius: 0.5rem;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   THUMBNAIL
+========================= */
+.thumbnail-container {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+    border-radius: 0.5rem;
+}
+
+.thumbnail-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    transition: transform 0.3s ease;
+}
+
+.video-card:hover .thumbnail-container img {
+    transform: scale(1.05);
+}
+
+/* =========================
+   PLAY BUTTON
+========================= */
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 40px;
+
+    padding: 0.25em 0.5em;
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    transition: 0.2s ease;
+}
+
+.video-card:hover .play-btn {
+    transform: translate(-50%, -50%) scale(1.15);
+    background: rgba(0, 0, 0, 0.75);
+}
+
+/* =========================
+   YOUTUBE BUTTON
+========================= */
+.yt-link {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+
+    background: var(--accent);
+    color: white;
+
+    border-radius: 0.6em;
+    padding: 0.4em 0.8em;
+    font-size: 13px;
+    font-weight: bold;
+
+    transition: 0.2s ease;
+}
+
+.yt-link:hover {
+    background: var(--accent-hover);
+    transform: scale(1.05);
+}
+
+a {
+    text-decoration: none;
+    text-align: center;
+}
+
+/* =========================
+   VIDEO INFO
+========================= */
+.video-info {
+    display: flex;
+    align-items: center;
+}
+
+.video-info p {
+    padding: 0.5em;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--subtext);
+}
+
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (min-width: 480px) {
+    .video-grid {
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 1.25rem;
+        padding: 1.25rem;
+    }
+
+    form input {
+        width: 65%;
+    }
+
+    form button {
+        width: 15%;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+
+@media (min-width: 768px) {
+    .video-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    form input {
+        width: 500px;
+    }
+
+    form button {
+        width: 100px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
+
+@media (min-width: 1024px) {
+    body {
+        max-width: 1050px;
+    }
+
+    .video-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+}

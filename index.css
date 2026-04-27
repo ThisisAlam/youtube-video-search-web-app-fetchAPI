@@ -4,14 +4,21 @@
     box-sizing: border-box;
 }
 
+:root {
+  --bg: #f7f8fa;
+  --card: #ffffff;
+  --border: #e2e5ea;
+  --text: #1f2933;
+  --accent: #ff3b3b;
+  --hover: #f1f3f7;
+}
 
 body{
-    margin: 1rem 1rem;
+    margin: 1rem auto;
     padding: 0.5rem;
     border: 2px dashed grey;
     border-radius: 0.5rem;
     height: 95vh;
-    /* width: 480px; */
 }
 
 
@@ -52,7 +59,9 @@ body {
 header{
     grid-template-rows: 80px 50px;
 }
-.header-title{
+
+.header-title,
+.search-bar-title{
     display: flex;
     justify-content: center;
     align-items: center;
@@ -61,7 +70,8 @@ main{
     grid-template-rows: 40px 5fr;
 }
 h1{
-    margin: 8px;
+    margin: 0;
+    font-size:25px;
 }
 h2{
     margin:0;
@@ -85,6 +95,17 @@ h1, h2, footer p, .video-grid>p{
 .video-card{
     grid-template-rows: 2fr 0.5fr;
 }
+.video-info{
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    p{
+        padding: 0.5em;
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+}
 .thumbnail-container{
     height: 190px;
 }
@@ -106,14 +127,17 @@ h1, h2, footer p, .video-grid>p{
   right: 8px;
   background: red;
   color: white;
-  border-radius: 10px;
-  padding: 6px 15px;
-  font-size: 1rem;
+  border-radius: 0.6em;
+  padding: 0.4em 0.8em;
+  font-size: 14px;
   font-weight: bold;
   cursor: pointer;
   border: none;
 }
-
+a{
+    text-decoration: none;
+    text-align: center;
+}
 .thumbnail-container {
   position: relative;
 }
@@ -136,7 +160,7 @@ h1, h2, footer p, .video-grid>p{
 .video-info,
 .thumbnail-container,
 .video-card,
-h2,
+.search-bar-title,
 header,
 .header-title,
 main,
@@ -157,9 +181,6 @@ footer{
     .video-card{
         grid-template-rows: auto auto;
     }
-    .video-card:last-child {
-        margin-bottom: 2rem;
-    }
     form {
         input{
             width: 65%;
@@ -167,6 +188,9 @@ footer{
         button{
             width: 15%;
         }
+    }
+    h1{
+        font-size:28px;
     }
 }
 @media (min-width: 768px){
@@ -186,6 +210,9 @@ footer{
             width: 100px;
         }
     }
+    h1{
+        font-size:30px;
+    }
 }
 @media (min-width: 1024px){
     body{
@@ -195,7 +222,7 @@ footer{
         grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
     }
     .video-card{
-        grid-template-rows: 2fr 1fr;
+        grid-template-rows: auto auto;
     }
     
 }

@@ -6,12 +6,14 @@ async function searchVideo(inputQuery, apiKey){
     const data = await res.json()
     let videoArray = []
     console.log(data.items)
+    let count = 1
     data.items.forEach((video) => {
         videoArray.push(
             {
                 "videoId" : video.id.videoId,
                 "title" : video.snippet.title,
                 "thumbnail" : video.snippet.thumbnails.medium.url,
+                "btnId" : count++,
                 "videoLink" : `https://www.youtube.com/watch?v=${video.id.videoId}`
             },
         )
@@ -26,7 +28,10 @@ function renderVideos(videoArray){
     const html = videoArray.map((video) => {
         return `
         <div class="video-card" data-id="${video.videoId}">
-            <div class="thumbnail-container">
+            <div class="thumbnail-container" 
+                data-thumb="${video.thumbnail}"
+                data-alttext="${video.title}"
+                data-href="${video.videoLink}">
                 <img src="${video.thumbnail}" alt-text="${video.title}" />
                 <div class="play-btn">▶</div>   <!-- 👈 THIS is missing -->
                 <a href="${video.videoLink}" target="_blank" class="yt-link">↗ Youtube</a>
@@ -38,54 +43,66 @@ function renderVideos(videoArray){
     }).join('')
     container.innerHTML = html 
     
-
+    
     // PLAY VIDEO ON CLICK
     document.querySelectorAll(".video-card").forEach(card => {
-        card.addEventListener("click", function () {
-            const videoId = this.dataset.id;
-            
+        card.addEventListener("click", function(e) {
+    
+            // ✅ find if YouTube button was clicked
+            const ytBtn = e.target.closest(".yt-link");
+    
+            if (ytBtn) {
+                e.stopPropagation(); // prevent card click
+    
+                // if using <a href>, this is enough
+                return;
+    
+                // If you were using a <button> then go with:
+                // window.open(ytBtn.href, "_blank");
+            }
+
             // 🔴 stop all currently playing videos
             document.querySelectorAll(".thumbnail-container").forEach(container => {
                 const iframe = container.querySelector("iframe");
                 if (iframe) {
+                    console.log(container.dataset.thumb)
                     container.innerHTML = `
-                    <img src="${container.dataset.thumb}" />
-                    `;
+                    <img src="${container.dataset.thumb}" alt-text="${container.dataset.alttext}"/>
+                    <div class="play-btn">▶</div>   <!-- 👈 THIS is missing -->
+                    <a href="${container.dataset.href}" target="_blank" class="yt-link">↗ Youtube</a>
+                    `
                 }
-            });
+            })
+
+            // ✅ otherwise handle card click
+            // console.log(this.dataset.id)
+            const videoId = this.dataset.id;
+    
+            const container = this.querySelector(".thumbnail-container");
+    
+            if (container.querySelector("iframe")) return;
             
-            const thumbnailContainer = this.querySelector(".thumbnail-container");
-
-        // prevent reloading iframe if already playing
-        if (thumbnailContainer.querySelector("iframe")) return;
-        
-        thumbnailContainer.innerHTML = `
-        <iframe 
-        width="100%" 
-        height="100%"
-        src="https://www.youtube.com/embed/${videoId}?autoplay=1"
-        frameborder="0"
-        allow="autoplay; encrypted-media"
-        allowfullscreen>
-        </iframe>`
-    })
-})
-
-    // OPEN YOUTUBE LINK (separate button)
-    // document.querySelectorAll(".yt-link").forEach(btn => {
-    //     btn.addEventListener("click", function (e) {
-        //         e.stopPropagation(); // prevent triggering video play
-        //         window.open(this.dataset.link, "_blank");
-        //     });
-        // });
+            container.innerHTML = `
+                <iframe 
+                    width="100%" 
+                    height="100%"
+                    src="https://www.youtube.com/embed/${videoId}?autoplay=1"
+                    frameborder="0"
+                    allow="autoplay; encrypted-media"
+                    allowfullscreen>
+                </iframe>
+            `;
+        });
+    });
         
 }
+
+// Calling the Function
+const form = document.querySelector('form')
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const inputQuery = document.getElementById('search-input').value.trim()
+    if(!inputQuery) return;
+    searchVideo(inputQuery, apiKey)
     
-    const form = document.querySelector('form')
-    form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const inputQuery = document.getElementById('search-input').value.trim()
-        if(!inputQuery) return;
-        searchVideo(inputQuery, apiKey)
-        
-    })
+})
