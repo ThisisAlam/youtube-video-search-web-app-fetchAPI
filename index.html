@@ -1,52 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Search for YouTube videos using a responsive web app."
-    />
-    <title>YouTube Video Search</title>
-    <link rel="stylesheet" href="index.css" />
-    <script src="index..js" type="module" defer></script>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+        name="description"
+        content="Search for YouTube videos using a responsive web app."
+        />
+        <title>YouTube Video Search</title>
+        <link rel="stylesheet" href="index.css" />
+        <script src="index.js" type="module" defer></script>
     
-  </head>
+</head>
 
-  <body>
-
+<body>
+    
     <header class="site-header">
-      <h1>🎬 YouTube Video Search</h1>
-      <p>Find videos by keyword and browse results in one simple page.</p>
-    </header>
-
-    <main class="app">
-
-      <section class="search-panel" aria-labelledby="search-title">
+        <section class="header-title">
+            <h1>🎬 YouTube Video Search</h1>
+            <!-- <p>Find videos by keyword and browse results in one simple page.</p> -->
+        </section>
+        
         <form class="search-form">
-          <div class="search-row">
-            <input
-              id="search-input"
-              name="search"
-              type="search"
-              placeholder="Search YouTube videos"
-              autocomplete="off"
-              required
-            />
-            <button type="submit">Search</button>
-          </div>
+                <div class="search-row">
+                    <input
+                    id="search-input"
+                    name="search"
+                    type="search"
+                    placeholder="Search YouTube videos"
+                    autocomplete="off"
+                    required
+                    />
+                    <button type="submit">Search</button>
+                </div>
         </form>
-      </section>
-
-      <section class="results-panel" aria-labelledby="results-title">
-        <h2 id="results-title">Video Results</h2>
-        <div class="video-grid" id="video-results">
-          <p class="empty-state">Your video results will appear here.</p>
-        </div>
-      </section>
-
+    </header>
+    
+    <main class="app">
+        <h2>Search Results</h2>
+        <section class="results-panel" aria-labelledby="results-title">
+            <div class="video-grid" id="video-results">
+                <p class="empty-state">Your video results will appear here.</p>
+            </div>
+        </section>
     </main>
 
-  </body>
-  
+<footer class="site-footer">
+    <p>&copy; 2026 YouTube Video Search. All rights reserved.</p>
+</footer>
+</body>
+
 </html>
