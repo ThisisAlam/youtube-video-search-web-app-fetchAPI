@@ -1,9 +1,13 @@
-const apiKey = 'AIzaSyDSnBlEBOz1flfqE1BK38DVUf7u3sCqQKI'
-const query = 'mario movie'
+const apiKey = 'AIzaSyA50Kag_ozLCPITkpcVRpe4Qc40mEUAO28'
+// const newApiKey = 'YOUR API KEY HERE!'
 
 async function searchVideo(inputQuery, apiKey){
     const res = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&q=${inputQuery}&type=video&maxResults=10&key=${apiKey}`)
     const data = await res.json()
+      if (!data.items) {
+        console.error("API failed:", data);
+        return;
+        }
     let videoArray = []
     console.log(data.items)
     let count = 1
