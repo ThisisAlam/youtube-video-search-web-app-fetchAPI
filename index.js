@@ -1,5 +1,4 @@
-const apiKey = 'AIzaSyA50Kag_ozLCPITkpcVRpe4Qc40mEUAO28'
-// const newApiKey = 'YOUR API KEY HERE!'
+const newApiKey = 'YOUR API KEY HERE!'
 
 async function searchVideo(inputQuery, apiKey){
     const res = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&q=${inputQuery}&type=video&maxResults=10&key=${apiKey}`)
@@ -72,7 +71,7 @@ function renderVideos(videoArray){
                     console.log(container.dataset.thumb)
                     container.innerHTML = `
                     <img src="${container.dataset.thumb}" alt-text="${container.dataset.alttext}"/>
-                    <div class="play-btn">▶</div>   <!-- 👈 THIS is missing -->
+                    <div class="play-btn">▶</div> 
                     <a href="${container.dataset.href}" target="_blank" class="yt-link">↗ Youtube</a>
                     `
                 }
